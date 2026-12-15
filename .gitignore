@@ -1,0 +1,11 @@
+accounts.json
+aime.txt
+*.bak
+*.tmp
+*.exe
+*.pdb
+.vs/
+bin/
+obj/
+*.zip
+!AimeManager-v1.1.zip

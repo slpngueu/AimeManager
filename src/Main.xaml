@@ -1,0 +1,71 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Aime Manager  ·  CHUNITHM Mate" Width="730" Height="696" MinHeight="545" MinWidth="690" WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#172744" Background="#F3F7FC">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#233759"/><Setter Property="Padding" Value="15,8"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border Name="Bd" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value=".78"/></Trigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value=".56"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value=".5"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="TextBox"><Setter Property="BorderBrush" Value="#C6D7E5"/><Setter Property="Padding" Value="10,8"/><Setter Property="FontSize" Value="17"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+</Window.Resources>
+<Grid>
+<Grid Margin="26,20,26,14" Name="Body">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Grid Margin="0,0,0,18">
+<StackPanel Orientation="Horizontal">
+<Path Fill="#00B6C7" Data="M0,29 L13,1 H24 L11,29 Z M16,29 L27,6 L33,18 L28,29 Z" VerticalAlignment="Center"/>
+<TextBlock FontFamily="Segoe UI" FontWeight="Bold" FontSize="25" Text="Aime Manager" Margin="10,0"/>
+</StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+<Button Name="LoadBtn" Content="导入" Margin="0,0,8,0"/><Button Name="SaveBtn" Content="导出" Margin="0,0,8,0"/>
+<Button Name="AddBtn" Content="＋ 新建账号" Background="#D91C72" Foreground="White"/>
+</StackPanel></Grid>
+<Border Grid.Row="1" CornerRadius="16">
+<Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.35"><GradientStop Color="#132447"/><GradientStop Color="#13416A" Offset=".64"/><GradientStop Color="#007F99" Offset="1"/></LinearGradientBrush></Border.Background>
+<Grid Height="152" ClipToBounds="True">
+<Canvas HorizontalAlignment="Right" Width="210" IsHitTestVisible="False">
+<Path Fill="#3200F2FF" Data="M95,0 H163 L72,152 H4Z"/>
+<Path Fill="#BDFB419D" Data="M169,0 H190 L99,152 H78Z"/>
+<Path Stroke="#70FFFFFF" StrokeThickness="2" Data="M64,0 L2,105 L210,105 M128,152 L210,16"/>
+<Path Fill="White" Data="M54,26 L57,33 L64,36 L57,39 L54,46 L51,39 L44,36 L51,33Z"/>
+</Canvas>
+<StackPanel Margin="23,18,114,12">
+<TextBlock Text="当前账号   /   AIME" FontWeight="Bold" Foreground="#74F6F8" FontSize="13"/>
+<TextBlock Name="ActiveName" TextTrimming="CharacterEllipsis" FontSize="26" FontWeight="Bold" Foreground="White" Margin="0,9,0,5"/>
+<TextBlock Name="ActiveNo" FontFamily="Consolas" FontSize="21" Foreground="White"/>
+</StackPanel>
+<Button Name="RefreshBtn" Content="刷新" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,18"/>
+</Grid></Border>
+<Grid Grid.Row="2" Margin="0,21,0,12">
+<TextBlock Name="CountLabel" FontSize="17" FontWeight="Bold"/>
+<TextBlock HorizontalAlignment="Right" Text="点击切换即可写入 aime.txt" Foreground="#536984" VerticalAlignment="Center"/>
+</Grid>
+<Grid Grid.Row="3">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Cards"/></ScrollViewer>
+<StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+<TextBlock Text="还没有保存账号" FontWeight="Bold" FontSize="19" HorizontalAlignment="Center"/>
+<TextBlock Text="手动填写名称和 20 位 Aime 号，或导入已有的账号文件。" Margin="0,10,0,20" Foreground="#546780"/>
+<Button Name="FirstBtn" Content="新建第一个账号" Background="#00788B" Foreground="White" HorizontalAlignment="Center"/>
+</StackPanel>
+</Grid>
+<TextBlock Grid.Row="4" Name="Status" TextWrapping="Wrap" Foreground="#236577" Margin="0,12,0,0"/>
+</Grid>
+<Grid Name="Overlay" Visibility="Collapsed" Background="#990D1F39">
+<Border Background="White" CornerRadius="16" Width="420" Padding="26" VerticalAlignment="Center">
+<StackPanel>
+<TextBlock Name="FormTitle" FontSize="21" FontWeight="Bold"/>
+<TextBlock Text="账号名称" Margin="0,20,0,6"/><TextBox Name="NameBox" MaxLength="32"/>
+<Grid Margin="0,16,0,6"><TextBlock Text="Aime 号"/><TextBlock Name="LengthLabel" Foreground="#546780" HorizontalAlignment="Right"/></Grid>
+<TextBox Name="NoBox" FontFamily="Consolas" FontSize="20" InputMethod.IsInputMethodEnabled="False"/>
+<TextBlock Name="Alert" TextWrapping="Wrap" Foreground="#C1185C" Margin="0,10,0,15" MinHeight="22"/>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+<Button Name="CancelBtn" Content="取消" Background="#EDF2F8" Margin="0,0,10,0"/>
+<Button Name="OkBtn" Content="保存账号" Background="#00788B" Foreground="White"/>
+</StackPanel>
+</StackPanel></Border>
+</Grid>
+</Grid></Window>
