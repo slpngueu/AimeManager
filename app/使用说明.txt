@@ -11,3 +11,4 @@ config.json 中的路径以 EXE 所在文件夹为基准。本机开发版位于
 账号保存于 accounts.json。上一版为 accounts.json.bak。恢复前先退出程序，保留损坏文件副本，再将备份复制为 accounts.json。
 跨电脑迁移时通过导出、导入操作。更新时请保留本地数据和配置，只替换程序文件。
 若路径异常、文件被占用或没有写入权限，请检查配置、退出占用程序并确认文件夹可写。
+将分发包解压到与 HDD 同级的 AimeManager 目录。双击 AimeManager\kjfs\创建桌面快捷方式.bat，可在桌面创建或更新 CHUNITHM Mate 快捷方式，目标为游戏的 HDD\bin\start.bat。每次运行都会将同目录的 001.jpg 转成 001.ico。不要删除图标文件，移动游戏目录后请重新运行脚本。

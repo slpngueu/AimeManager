@@ -15,9 +15,13 @@ Windows 本地账号管理器，支持新建、编辑、删除、切换和 JSON 
 
 ## 从源码构建
 
-在 Windows PowerShell 中运行以下命令，编译程序、运行临时目录测试并生成分发包。
+关闭正在运行的 Aime Manager，双击根目录下的「一键编译.bat」。窗口会显示编译和测试结果，按任意键关闭。
 
-    .\build.ps1 -Test
+编译成功后，主程序位于 app/AimeManager.exe，分发包为 AimeManager-v1.1.zip。请保留同目录的 build.ps1，批处理会自动调用它。
 
 源码版程序在 app 下，默认向上两级寻找 HDD。分发版向上一级寻找 HDD。两者均以程序目录为基准。详细说明见 [使用说明](app/使用说明.txt)。
 "# AimeManager" 
+
+## 游戏桌面快捷方式
+
+将分发包解压到与 HDD 同级的 AimeManager 目录。双击 AimeManager\kjfs\创建桌面快捷方式.bat，可在桌面创建或更新 CHUNITHM Mate 快捷方式，目标为游戏的 HDD\bin\start.bat。每次运行都会将同目录的 001.jpg 转成 001.ico。不要删除图标文件，移动游戏目录后请重新运行脚本。

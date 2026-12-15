@@ -19,4 +19,6 @@ Copy-Item -LiteralPath 'app\AimeManager.exe','app\使用说明.txt' -Destination
 $cfg=Get-Content -LiteralPath app\config.json -Raw | ConvertFrom-Json
 $cfg.aimeFilePath='..\HDD\bin\DEVICE\aime.txt'
 $cfg | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stage.FullName 'config.json') -Encoding UTF8
+$toolsDir=New-Item -ItemType Directory -Path (Join-Path $stage.FullName 'kjfs')
+Copy-Item -LiteralPath 'kjfs\创建桌面快捷方式.bat','kjfs\001.jpg','kjfs\001.ico' -Destination $toolsDir.FullName
 Compress-Archive -Path (Join-Path $stage.FullName '*') -DestinationPath AimeManager-v1.1.zip -Force
