@@ -20,3 +20,4 @@ Windows 本地账号管理器，支持新建、编辑、删除、切换和 JSON 
     .\build.ps1 -Test
 
 源码版程序在 app 下，默认向上两级寻找 HDD。分发版向上一级寻找 HDD。两者均以程序目录为基准。详细说明见 [使用说明](app/使用说明.txt)。
+"# AimeManager" 
